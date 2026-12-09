@@ -1,0 +1,67 @@
+{
+  "schema": 2,
+  "menuCode": "0000",
+  "output": {
+    "profile": "auto",
+    "safeMarginPct": {
+      "x": 5.0,
+      "y": 5.0
+    }
+  },
+  "background": {
+    "mode": "shader",
+    "shader": {
+      "file": "default.frag"
+    },
+    "video": {
+      "file": "loop.mp4",
+      "volume": 0.8
+    },
+    "playlist": {
+      "items": [],
+      "intervalSec": 60,
+      "shuffle": false,
+      "fadeMs": 600
+    }
+  },
+  "render": {
+    "adaptive": true,
+    "maxStep": "960x540",
+    "minStep": "320x180",
+    "filter": "auto"
+  },
+  "text": {
+    "enabled": false,
+    "source": "fixed",
+    "fixed": "MELESUL3.TV",
+    "listFiles": [
+      "phrases.txt"
+    ],
+    "intervalSec": 8,
+    "shuffle": true,
+    "font": "builtin:pixel",
+    "sizePct": 8.0,
+    "color": "#FFFFFF",
+    "opacity": 1.0,
+    "anchor": "bottom-center",
+    "offsetPct": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "outline": true
+  },
+  "image": {
+    "enabled": false,
+    "file": "logo.png",
+    "scalePct": 30.0,
+    "opacity": 1.0,
+    "anchor": "center",
+    "offsetPct": {
+      "x": 0.0,
+      "y": 0.0
+    }
+  },
+  "debug": {
+    "showStats": false
+  }
+}

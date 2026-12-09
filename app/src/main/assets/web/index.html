@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11151c">
+  <title>MELESUL3.TV</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">LOCAL PLAYER</p><h1>MELESUL3.TV</h1><p id="connection" role="status">Connecting…</p></header>
+    <div id="offline" class="banner" role="status" hidden>Disconnected, retrying</div>
+    <section id="login-screen" class="card" aria-labelledby="login-title">
+      <h2 id="login-title">Access code</h2>
+      <form id="login">
+        <label for="pin">Enter the four-digit code</label>
+        <input id="pin" name="pin" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-describedby="login-status">
+        <button id="sign-in" type="submit" class="primary">Sign in</button>
+        <p id="login-status" class="status" role="status">Use the code set on your player.</p>
+      </form>
+    </section>
+    <div id="panel" hidden>
+      <details open id="now-section">
+        <summary>Now <span>Live player status</span></summary>
+        <div class="section-body">
+          <p id="now-title" class="playing">Waiting for player…</p><p id="now-note" class="hint"></p>
+          <dl class="stats"><div><dt>Frames / second</dt><dd id="now-fps">—</dd></div><div><dt>Render step</dt><dd id="now-step">—</dd></div><div><dt>Cost class</dt><dd id="now-class">—</dd></div><div><dt>Address</dt><dd id="now-address">—</dd></div></dl>
+          <div class="actions"><button type="button" data-action="identify">Identify</button><button type="button" data-action="previous">Previous</button><button type="button" data-action="next">Next</button></div>
+          <p class="hint">Previous / Next follow the active playlist.</p><p id="now-status" class="status" role="status"></p>
+        </div>
+      </details>
+      <details open><summary>Background <span>Shader, video or playlist</span></summary><div class="section-body" id="background-controls"></div></details>
+      <details><summary>Playlist <span>Choose and arrange items</span></summary><div class="section-body" id="playlist-controls"></div></details>
+      <details><summary>Text <span>Words over the background</span></summary><div class="section-body" id="text-controls"></div></details>
+      <details><summary>Image <span>PNG over the background</span></summary><div class="section-body" id="image-controls"></div></details>
+      <details><summary>Files <span>Upload and manage the library</span></summary><div class="section-body" id="files-controls"></div></details>
+      <details id="wifi-section">
+        <summary>Wi-Fi <span>Current and saved networks</span></summary>
+        <div class="section-body">
+          <p id="wifi-current">Current network: —</p><button type="button" id="wifi-refresh">Refresh networks</button><p id="wifi-status" class="status" role="status"></p>
+          <h3>Saved networks</h3><div id="wifi-saved" class="stack"></div>
+          <h3>Visible networks</h3><p id="wifi-scan" class="hint">Refresh to see cached scan results.</p><div id="wifi-visible" class="stack"></div>
+          <h3>Add network</h3>
+          <form id="wifi-add" class="stack">
+            <label for="wifi-ssid">Network name (SSID)</label><input id="wifi-ssid" name="ssid" type="text" required autocomplete="off">
+            <label for="wifi-security">Security</label><select id="wifi-security" name="security"><option value="WPA2">WPA2</option><option value="open">Open</option></select>
+            <label for="wifi-password">Password (always visible)</label><input id="wifi-password" name="password" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="wifi-password-note">
+            <p id="wifi-password-note" class="hint">WPA2: 8–63 characters, or 64 hexadecimal digits.</p>
+            <label class="check"><input id="wifi-connect" name="connect" type="checkbox">Connect now (may disconnect this page)</label>
+            <button type="submit">Add network</button><p id="wifi-add-status" class="status" role="status"></p>
+          </form>
+        </div>
+      </details>
+      <details><summary>Output <span>Profile and safe margins</span></summary><div class="section-body" id="output-controls"><p class="hint">Profile switching is reserved for a later player update. Safe margins apply to text and image.</p></div></details>
+      <details id="system-section">
+        <summary>System <span>Diagnostics and app controls</span></summary>
+        <div class="section-body">
+          <dl class="stats"><div><dt>Version</dt><dd id="system-version">—</dd></div><div><dt>Safe mode</dt><dd id="system-safe">—</dd></div></dl>
+          <div class="actions"><button type="button" data-action="reload">Reload library</button><button type="button" data-action="restart">Restart app</button><button type="button" id="safe-off" data-action="safe-mode-off" hidden>Exit safe mode &amp; restart</button></div>
+          <p id="system-status" class="status" role="status"></p>
+          <h3>Journal</h3><button type="button" id="logs-refresh">Refresh journal</button><p id="logs-status" class="status" role="status"></p><pre id="logs">Refresh to read the journal.</pre>
+          <h3>Screenshot</h3><button type="button" id="shot-refresh">Refresh screenshot</button><p id="shot-status" class="status" role="status"></p><img id="screenshot" alt="Current player output" hidden>
+        </div>
+      </details>
+      <footer>Changes are sent automatically. No Save button needed.</footer>
+    </div>
+    <noscript>Enable JavaScript to control the player.</noscript>
+  </main>
+</body>
+</html>

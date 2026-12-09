@@ -1,0 +1,15 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.apk
+media/*
+!media/settings.example.json
+!media/.gitkeep
+!media/texts/
+media/texts/*
+!media/texts/phrases.example.txt
+
+.DS_Store
+__pycache__/
